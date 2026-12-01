@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="https://chaitrashetty10.github.io/portfolio/">
 <title>Chaitra Shetty | Technical &amp; AI Product Manager</title>
 <meta name="description" content="Portfolio of Chaitra Shetty: Technical, Platform and AI Product Manager. Live AI product prototypes with PRDs.">
+<base href="https://chaitrashetty10.github.io/portfolio/">
 <style>
 :root{
   --navy:#0F2A44; --navy2:#17395C; --blue:#1F5FAF; --ink:#1F2937; --muted:#5B6675;
@@ -130,7 +130,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14px;text-align:center}
     <div class="metric"><b>3 clouds</b><span>AWS, Azure and GCP enterprise platforms</span></div>
     <div class="metric"><b>600+</b><span>Global enterprise clients supported</span></div>
     <div class="metric"><b>85%</b><span>Task handling efficiency gain (40 to 6 mins)</span></div>
-    <div class="metric"><b>4</b><span>Hands-on GenAI product prototypes, each with a PRD</span></div>
+    <div class="metric"><b>5</b><span>Hands-on GenAI product prototypes, each with a PRD</span></div>
   </div>
 </div>
 
@@ -143,36 +143,41 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14px;text-align:center}
 
     <div class="projects">
 
-      <!-- 1. EvalForge AI -->
+      <!-- 1. AegisAI -->
       <article class="proj">
         <div class="proj-head">
           <div>
-            <h3>EvalForge AI</h3>
-            <p class="tagline">Unified model and AI agent evaluation platform</p>
+            <h3>AegisAI</h3>
+            <p class="tagline">AI security testing and governance platform</p>
           </div>
           <span class="badge">Live prototype</span>
         </div>
-<div class="shots"><figure><img src="images/evalforge-overview.jpg" alt="EvalForge AI overview dashboard" loading="lazy"><figcaption>Overview: scores, safety and cost at a glance</figcaption></figure><figure><img src="images/evalforge-agent-comparison.jpg" alt="EvalForge AI agent comparison" loading="lazy"><figcaption>Agent comparison: weighted scores and safety verdict</figcaption></figure></div>
+<div class="shots"><figure><img src="images/AegisAI1.jpg" alt="AegisAI summary dashboard and workflow" loading="lazy"><figcaption>Summary dashboard: scope, 4-step workflow and metrics</figcaption></figure><figure><img src="images/AegisAI2.jpg" alt="AegisAI registered AI apps and sandbox controls" loading="lazy"><figcaption>AI apps and sandboxes: target binding and defense modes</figcaption></figure></div>
         <div class="proj-grid">
           <div>
             <p class="label">The problem</p>
-            <p>Teams choose AI models from demos and single benchmark scores. AI agents are judged only by their final reply, which hides wrong tool calls and skipped approvals.</p>
+            <p>As enterprises adopt AI-powered applications, they need ways to identify security risks, track vulnerabilities and maintain visibility into testing outcomes. Traditional security workflows do not always provide an integrated way to manage AI application testing, findings and governance.</p>
             <p class="label">What I did</p>
             <ul>
-              <li>Defined the product vision and a scoped MVP PRD (v0.2) with goals, non-goals, release criteria and risks.</li>
-              <li>Designed weighted scoring across nine LLM dimensions, with N/A handling and a safety gate that excludes unsafe candidates.</li>
-              <li>Specified confidence intervals so that close results are reported as &ldquo;not clear enough&rdquo; rather than declaring a false winner.</li>
-              <li>Designed model and agent comparison, execution traces, and a model selection advisor.</li>
-              <li>Required every result to carry an evidence label: LIVE, LOCAL, SIMULATED or DETERMINISTIC.</li>
+              <li>Defined an end-to-end product workflow covering AI application registration, sandbox configuration and security test execution.</li>
+              <li>Designed a centralized findings management workflow to track identified security issues through their lifecycle.</li>
+              <li>Incorporated audit logs to improve traceability and governance visibility.</li>
+              <li>Integrated Gemini API capabilities to generate AI-assisted explanations of security findings.</li>
+              <li>Designed reporting capabilities to help users understand testing outcomes and security risks.</li>
+              <li>Built a full-stack prototype with a React frontend, Node.js/Express backend and a server-side Gemini integration.</li>
+              <li>Used deterministic sandbox scenarios to demonstrate security testing workflows without claiming real-world penetration testing.</li>
             </ul>
           </div>
           <div>
             <div class="box" style="background:#F5F8FD">
               <p class="label" style="color:var(--warn)">What's next</p>
               <ul>
-                <li>Make the evidence labels impossible to misread: simulated results never appear as deployable.</li>
-                <li>Replace the rule-based demo judge with a real LLM judge, checked against human ratings.</li>
-                <li>Align figures across the dashboard, comparison and advisor pages.</li>
+                <li>Introduce persistent PostgreSQL storage instead of in-memory demo data.</li>
+                <li>Implement authentication, role-based access control and user-level permissions.</li>
+                <li>Expand the security testing engine with additional realistic AI-specific attack scenarios.</li>
+                <li>Add severity-based risk prioritization and remediation recommendations.</li>
+                <li>Introduce security testing history, trend analysis and governance dashboards.</li>
+                <li>Strengthen API security with rate limiting and access controls.</li>
               </ul>
             </div>
           </div>
@@ -180,17 +185,18 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14px;text-align:center}
         <div class="case">
           <p class="label">Case study: key decisions and outcome</p>
           <ul>
-            <li><b>Decision:</b> report close results as &ldquo;not clear enough&rdquo; using confidence intervals, rather than naming a winner from a small gap.</li>
-            <li><b>Decision:</b> let the safety gate override the total score, so an unsafe model cannot win on speed or cost.</li>
-            <li><b>Decision:</b> cut multi-agent, RAG and benchmark claims from version 1 to keep the MVP honest and free to run.</li>
+            <li><b>Decision:</b> use a sandbox-based testing approach to demonstrate security workflows without exposing real applications to potentially disruptive tests.</li>
+            <li><b>Decision:</b> integrate Gemini for security finding explanations, separating AI-generated insights from the underlying test results.</li>
+            <li><b>Decision:</b> bring application registration, test execution, findings, audit logs and reporting into one workflow rather than treating security testing as an isolated activity.</li>
+            <li><b>Decision:</b> build a full-stack application with a backend because security execution and API integrations require server-side capabilities.</li>
           </ul>
-          <p><b>Outcome:</b> a working comparison, trace and advisor prototype. A structured review of the live app logged 13 issues, each with a planned fix in the PRD.</p>
+          <p><b>Outcome:</b> a working full-stack AI security testing and governance prototype demonstrating application onboarding, sandbox-based security testing, findings management, auditability, reporting and Gemini-assisted explanations.</p>
         </div>
-        <p class="tools"><b>Tools:</b> Google AI Studio, Claude, GitHub, Vercel</p>
+        <p class="tools"><b>Tools:</b> Google AI Studio / Gemini, React, TypeScript, Node.js, Express, GitHub, Render</p>
         <div class="links">
-          <a class="primary" href="https://evalforgeai.vercel.app/" target="_blank" rel="noopener">Live app ↗</a>
-          <a href="docs/EvalForge-AI-PRD.pdf" target="_blank" rel="noopener">PRD (PDF)</a>
-          <a href="https://drive.google.com/file/d/1JjeaSAjE8EG8pigcfbUL9cqzvOy4jp3k/view" target="_blank" rel="noopener">Demo Video ↗</a>
+          <a class="primary" href="https://aegisai-demo.onrender.com/" target="_blank" rel="noopener">Live app ↗</a>
+          <a href="docs/AegisAI_PRD.pdf" target="_blank" rel="noopener">PRD (PDF)</a>
+          <a href="https://drive.google.com/file/d/1-Hrhl3Jtz8uNqkVAAlnO6mHO4bRQvgHP/view?usp=sharing" target="_blank" rel="noopener">Demo Video ↗</a>
         </div>
       </article>
 
@@ -297,7 +303,58 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14px;text-align:center}
         </div>
       </article>
 
-      <!-- 4. PM Time Machine -->
+      <!-- 4. EvalForge AI -->
+      <article class="proj">
+        <div class="proj-head">
+          <div>
+            <h3>EvalForge AI</h3>
+            <p class="tagline">Unified model and AI agent evaluation platform</p>
+          </div>
+          <span class="badge">Live prototype</span>
+        </div>
+<div class="shots"><figure><img src="images/evalforge-overview.jpg" alt="EvalForge AI overview dashboard" loading="lazy"><figcaption>Overview: scores, safety and cost at a glance</figcaption></figure><figure><img src="images/evalforge-agent-comparison.jpg" alt="EvalForge AI agent comparison" loading="lazy"><figcaption>Agent comparison: weighted scores and safety verdict</figcaption></figure></div>
+        <div class="proj-grid">
+          <div>
+            <p class="label">The problem</p>
+            <p>Teams choose AI models from demos and single benchmark scores. AI agents are judged only by their final reply, which hides wrong tool calls and skipped approvals.</p>
+            <p class="label">What I did</p>
+            <ul>
+              <li>Defined the product vision and a scoped MVP PRD (v0.2) with goals, non-goals, release criteria and risks.</li>
+              <li>Designed weighted scoring across nine LLM dimensions, with N/A handling and a safety gate that excludes unsafe candidates.</li>
+              <li>Specified confidence intervals so that close results are reported as &ldquo;not clear enough&rdquo; rather than declaring a false winner.</li>
+              <li>Designed model and agent comparison, execution traces, and a model selection advisor.</li>
+              <li>Required every result to carry an evidence label: LIVE, LOCAL, SIMULATED or DETERMINISTIC.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="box" style="background:#F5F8FD">
+              <p class="label" style="color:var(--warn)">What's next</p>
+              <ul>
+                <li>Make the evidence labels impossible to misread: simulated results never appear as deployable.</li>
+                <li>Replace the rule-based demo judge with a real LLM judge, checked against human ratings.</li>
+                <li>Align figures across the dashboard, comparison and advisor pages.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="case">
+          <p class="label">Case study: key decisions and outcome</p>
+          <ul>
+            <li><b>Decision:</b> report close results as &ldquo;not clear enough&rdquo; using confidence intervals, rather than naming a winner from a small gap.</li>
+            <li><b>Decision:</b> let the safety gate override the total score, so an unsafe model cannot win on speed or cost.</li>
+            <li><b>Decision:</b> cut multi-agent, RAG and benchmark claims from version 1 to keep the MVP honest and free to run.</li>
+          </ul>
+          <p><b>Outcome:</b> a working comparison, trace and advisor prototype. A structured review of the live app logged 13 issues, each with a planned fix in the PRD.</p>
+        </div>
+        <p class="tools"><b>Tools:</b> Google AI Studio, Claude, GitHub, Vercel</p>
+        <div class="links">
+          <a class="primary" href="https://evalforgeai.vercel.app/" target="_blank" rel="noopener">Live app ↗</a>
+          <a href="docs/EvalForge-AI-PRD.pdf" target="_blank" rel="noopener">PRD (PDF)</a>
+          <a href="https://drive.google.com/file/d/1JjeaSAjE8EG8pigcfbUL9cqzvOy4jp3k/view" target="_blank" rel="noopener">Demo Video ↗</a>
+        </div>
+      </article>
+
+      <!-- 5. PM Time Machine -->
       <article class="proj">
         <div class="proj-head">
           <div>
